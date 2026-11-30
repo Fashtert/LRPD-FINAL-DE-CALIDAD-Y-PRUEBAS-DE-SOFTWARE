@@ -1,0 +1,85 @@
+name: QA Pipeline - Plaza Vea Online
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 11 * * 1'   # regresión semanal (lunes 06:00 hora Perú, 11:00 UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static-analysis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verificación sintáctica de los 10 archivos JavaScript
+        run: node --check src/*.js scripts/quality-gate.js playwright.config.js e2e/catalogo.spec.js
+      - name: Análisis estático con SonarCloud
+        if: ${{ secrets.SONAR_TOKEN != '' }}
+        uses: SonarSource/sonarcloud-github-action@v2
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
+  unit-integration:
+    needs: static-analysis
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Preparar carpeta de reportes
+        run: mkdir -p reports
+      - name: Pruebas unitarias e integración con cobertura
+        run: node --test --experimental-test-coverage --test-reporter=spec --test-reporter=junit --test-reporter-destination=stdout --test-reporter-destination=reports/junit.xml "test/**/*.test.js"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reportes-unit
+          path: reports/
+
+  e2e-regression:
+    needs: unit-integration
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [chromium-desktop, firefox-desktop, chromium-mobile]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Preparar carpeta de reportes
+        run: mkdir -p reports
+      - run: npx playwright install --with-deps ${{ matrix.project == 'firefox-desktop' && 'firefox' || 'chromium' }}
+      - run: npx playwright test --project=${{ matrix.project }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-${{ matrix.project }}
+          path: reports/
+
+  quality-gate:
+    needs: [unit-integration, e2e-regression]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar reportes de las etapas previas
+        uses: actions/download-artifact@v4
+        with:
+          path: reports/
+      - name: Puerta de calidad (éxito >= 90 % y 0 regresiones)
+        run: node scripts/quality-gate.js

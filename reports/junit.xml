@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testsuite name="Integración búsqueda → filtro → carrito" time="0.008708" disabled="0" errors="0" tests="8" failures="0" skipped="0" hostname="vefaas-8004dupq-3tqz2trxfx-dc6ncl008ear7cg8ns1g-sandbox">
+		<testcase name="IT-01 flujo completo: busca, filtra, agrega y calcula total (CP-F-01, 04, 07, 14)" time="0.004875" classname="test"/>
+		<testcase name="IT-02 búsqueda sin resultados devuelve lista vacía controlada (CP-F-02)" time="0.001060" classname="test"/>
+		<testcase name="IT-03 término vacío no invoca al servicio (CP-F-03)" time="0.000241" classname="test"/>
+		<testcase name="IT-04 reintenta ante HTTP 500 y se recupera (fiabilidad)" time="0.000244" classname="test"/>
+		<testcase name="IT-05 agota reintentos y reporta servicio no disponible" time="0.000230" classname="test"/>
+		<testcase name="IT-06 maneja excepciones de red (MOCK que lanza error)" time="0.000323" classname="test"/>
+		<testcase name="IT-07 errores 4xx no se reintentan" time="0.000197" classname="test"/>
+		<testcase name="IT-08 respuesta 200 sin lista de items se trata como vacía" time="0.000185" classname="test"/>
+	</testsuite>
+	<testcase name="IT-09 puerta de calidad integra métricas y regresiones" time="0.001828" classname="test"/>
+	<testsuite name="Cart" time="0.009332" disabled="0" errors="0" tests="13" failures="0" skipped="0" hostname="vefaas-8004dupq-3tqz2trxfx-dc6ncl008ear7cg8ns1g-sandbox">
+		<testcase name="UT-06 agrega un producto disponible (CP-F-07)" time="0.002989" classname="test"/>
+		<testcase name="UT-07 acumula cantidades del mismo producto" time="0.000226" classname="test"/>
+		<testcase name="UT-08 limita la cantidad al stock disponible (CP-F-11)" time="0.000264" classname="test"/>
+		<testcase name="UT-09 limita la cantidad al máximo por producto" time="0.000219" classname="test"/>
+		<testcase name="UT-10 rechaza producto sin stock" time="0.000585" classname="test"/>
+		<testcase name="UT-11 rechaza cantidad cero, negativa o decimal" time="0.000306" classname="test"/>
+		<testcase name="UT-12 rechaza producto inválido" time="0.000310" classname="test"/>
+		<testcase name="UT-13 modifica cantidad y subtotal (CP-F-08, CP-F-14)" time="0.000268" classname="test"/>
+		<testcase name="UT-14 update con cantidad 0 elimina el producto" time="0.000398" classname="test"/>
+		<testcase name="UT-15 update valida cantidad y existencia" time="0.000266" classname="test"/>
+		<testcase name="UT-16 update respeta el límite de stock" time="0.000170" classname="test"/>
+		<testcase name="UT-17 elimina producto y recalcula total (CP-F-09)" time="0.001555" classname="test"/>
+		<testcase name="UT-18 carrito vacío tiene total 0 (CP-F-15)" time="0.000138" classname="test"/>
+	</testsuite>
+	<testcase name="UT-26 successRate 45/50 = 90 %" time="0.001498" classname="test"/>
+	<testcase name="UT-27 successRate con 0 ejecutadas = 0" time="0.000150" classname="test"/>
+	<testcase name="UT-28 defectRate 3/25 = 0.12" time="0.000146" classname="test"/>
+	<testcase name="UT-29 average de tres mediciones" time="0.000163" classname="test"/>
+	<testcase name="UT-30 classifyQuality respeta la escala del capítulo III" time="0.000246" classname="test"/>
+	<testcase name="UT-31 classifyResponse respeta los intervalos de tiempo" time="0.000159" classname="test"/>
+	<testcase name="UT-01 parsePrice convierte &amp;quot;S/ 12.90&amp;quot; a 12.9" time="0.001735" classname="test"/>
+	<testcase name="UT-02 parsePrice admite separador de miles" time="0.000216" classname="test"/>
+	<testcase name="UT-03 parsePrice rechaza formato inválido" time="0.000472" classname="test"/>
+	<testcase name="UT-04 parsePrice rechaza tipos no textuales" time="0.000180" classname="test"/>
+	<testcase name="UT-05 redondear evita errores de coma flotante" time="0.002013" classname="test"/>
+	<testcase name="UT-32 detecta regresiones, mejoras y casos nuevos" time="0.002229" classname="test"/>
+	<testcase name="UT-33 qualityGate aprueba con éxito >= umbral y sin regresiones" time="0.000588" classname="test"/>
+	<testcase name="UT-34 qualityGate bloquea por umbral o regresiones" time="0.000233" classname="test"/>
+	<testcase name="UT-19 normalizeTerm quita tildes, mayúsculas y espacios" time="0.001718" classname="test"/>
+	<testcase name="UT-20 normalizeTerm devuelve vacío si no es texto" time="0.000171" classname="test"/>
+	<testcase name="UT-21 isValidTerm rechaza vacío y 1 carácter (CP-F-03)" time="0.000203" classname="test"/>
+	<testcase name="UT-22 isValidTerm acepta 2 a 80 caracteres (valores límite)" time="0.002144" classname="test"/>
+	<testcase name="UT-23 filterProducts por categoría (CP-F-04)" time="0.001010" classname="test"/>
+	<testcase name="UT-24 filterProducts por precio y disponibilidad" time="0.000166" classname="test"/>
+	<testcase name="UT-25 sin filtros devuelve todo (CP-F-05)" time="0.000286" classname="test"/>
+	<testcase name="UT-38 filterProducts incluye el precio igual al máximo (valor límite)" time="0.000182" classname="test"/>
+	<testcase name="UT-35 jaccard mide similitud y maneja vacíos" time="0.001625" classname="test"/>
+	<testcase name="UT-36 healSelector repara el localizador cambiado" time="0.000324" classname="test"/>
+	<testcase name="UT-37 healSelector no propone si la confianza es baja" time="0.000173" classname="test"/>
+	<testcase name="UT-39 el rol aporta peso y el umbral es inclusivo" time="0.002019" classname="test"/>
+	<!-- tests 48 -->
+	<!-- suites 2 -->
+	<!-- pass 48 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 865.586691 -->
+</testsuites>

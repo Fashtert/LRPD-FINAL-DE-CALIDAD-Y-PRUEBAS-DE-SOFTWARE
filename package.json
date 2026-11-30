@@ -1,0 +1,18 @@
+{
+  "name": "pvo-qa-suite",
+  "version": "1.1.0",
+  "description": "Suite de QA para el análisis de calidad de Plaza Vea Online (ISO/IEC 25010): pruebas unitarias, de integración, regresión E2E y puerta de calidad.",
+  "main": "src/regression.js",
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\"",
+    "test:cov": "node --test --experimental-test-coverage \"test/**/*.test.js\"",
+    "test:e2e": "playwright test",
+    "quality-gate": "node scripts/quality-gate.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

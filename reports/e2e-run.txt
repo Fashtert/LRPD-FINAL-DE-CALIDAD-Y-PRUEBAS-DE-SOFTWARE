@@ -1,0 +1,341 @@
+
+Running 8 tests using 1 worker
+
+[1A[2K[1/8] [chromium-desktop] › catalogo.spec.js:14:3 › Plaza Vea Online - flujos críticos (solo lectura) › CP-F-01 buscar un producto existente (CP-NF-02 medición de respuesta)
+[1A[2K[chromium-desktop] › catalogo.spec.js:14:3 › Plaza Vea Online - flujos críticos (solo lectura) › CP-F-01 buscar un producto existente (CP-NF-02 medición de respuesta)
+CP-NF-02 tiempo de respuesta de búsqueda (CP-F-01): 20.45 s
+
+[1A[2K[2/8] [chromium-desktop] › catalogo.spec.js:26:3 › Plaza Vea Online - flujos críticos (solo lectura) › CP-F-02 buscar un producto inexistente
+[1A[2K[chromium-desktop] › catalogo.spec.js:26:3 › Plaza Vea Online - flujos críticos (solo lectura) › CP-F-02 buscar un producto inexistente
+CP-F-02 búsqueda de término irregular completada; se registra el estado visible de la cuadrícula.
+
+[1A[2K[3/8] [chromium-desktop] › catalogo.spec.js:37:3 › Plaza Vea Online - flujos críticos (solo lectura) › CP-F-06 abrir detalle de producto (CP-NF-03 medición de apertura)
+[1A[2K[4/8] [chromium-desktop] › catalogo.spec.js:37:3 › Plaza Vea Online - flujos críticos (solo lectura) › CP-F-06 abrir detalle de producto (CP-NF-03 medición de apertura) (retry #1)
+[1A[2K[chromium-desktop] › catalogo.spec.js:37:3 › Plaza Vea Online - flujos críticos (solo lectura) › CP-F-06 abrir detalle de producto (CP-NF-03 medición de apertura)
+CP-NF-03 tiempo de apertura del detalle (CP-F-06): 15.41 s
+
+[1A[2K  1) [chromium-desktop] › catalogo.spec.js:37:3 › Plaza Vea Online - flujos críticos (solo lectura) › CP-F-06 abrir detalle de producto (CP-NF-03 medición de apertura) 
+
+    Error: [31mTimed out 10000ms waiting for [39m[2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m()[22m
+
+    Locator: locator('h1')
+    Expected: visible
+    Received: <element(s) not found>
+    Call log:
+    [2m  - expect.toBeVisible with timeout 10000ms[22m
+    [2m  - waiting for locator('h1')[22m
+
+
+      42 |     await card.waitFor({ state: 'visible', timeout: 10000 });
+      43 |     await card.click();
+    > 44 |     await expect(page.locator('h1')).toBeVisible({ timeout: 10000 });
+         |                                      ^
+      45 |     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight * 0.6));
+      46 |     const precio = page.getByText(/S\.\?\s?\d|S\/\s?\d/i).first();
+      47 |     if (await precio.count().catch(() => 0)) await precio.waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
+        at /home/user/Dola/chats/38418529935223057/entrega-final/qa-suite/e2e/catalogo.spec.js:44:38
+
+
+[1A[2K[5/8] [chromium-desktop] › catalogo.spec.js:52:3 › Plaza Vea Online - flujos críticos (solo lectura) › CP-NF-08 interfaz adaptable sin desbordamiento horizontal
+[1A[2K[chromium-desktop] › catalogo.spec.js:52:3 › Plaza Vea Online - flujos críticos (solo lectura) › CP-NF-08 interfaz adaptable sin desbordamiento horizontal
+CP-NF-08 desbordamiento horizontal medido: 0 px
+
+[1A[2K[6/8] [chromium-mobile] › catalogo.spec.js:14:3 › Plaza Vea Online - flujos críticos (solo lectura) › CP-F-01 buscar un producto existente (CP-NF-02 medición de respuesta)
+[1A[2K[7/8] [chromium-mobile] › catalogo.spec.js:14:3 › Plaza Vea Online - flujos críticos (solo lectura) › CP-F-01 buscar un producto existente (CP-NF-02 medición de respuesta) (retry #1)
+[1A[2K  2) [chromium-mobile] › catalogo.spec.js:14:3 › Plaza Vea Online - flujos críticos (solo lectura) › CP-F-01 buscar un producto existente (CP-NF-02 medición de respuesta) 
+
+    [31mTest timeout of 45000ms exceeded.[39m
+
+    Error: locator.fill: Test timeout of 45000ms exceeded.
+    Call log:
+    [2m  - waiting for getByPlaceholder(/buscando/i)[22m
+
+
+      16 |     await page.goto('/', { waitUntil: 'domcontentloaded' });
+      17 |     await aceptarCookies(page);
+    > 18 |     await page.getByPlaceholder(/buscando/i).fill('leche');
+         |                                              ^
+      19 |     await page.keyboard.press('Enter');
+      20 |     await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
+      21 |     await expect(page.locator('h1, [class*="Product"], [class*="product"]').first()).toBeVisible({ timeout: 10000 });
+        at /home/user/Dola/chats/38418529935223057/entrega-final/qa-suite/e2e/catalogo.spec.js:18:46
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/catalogo-Plaza-Vea-Online--90bba-F-02-medición-de-respuesta--chromium-mobile/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    [31mTest timeout of 45000ms exceeded.[39m
+
+    Error: locator.fill: Test timeout of 45000ms exceeded.
+    Call log:
+    [2m  - waiting for getByPlaceholder(/buscando/i)[22m
+
+
+      16 |     await page.goto('/', { waitUntil: 'domcontentloaded' });
+      17 |     await aceptarCookies(page);
+    > 18 |     await page.getByPlaceholder(/buscando/i).fill('leche');
+         |                                              ^
+      19 |     await page.keyboard.press('Enter');
+      20 |     await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
+      21 |     await expect(page.locator('h1, [class*="Product"], [class*="product"]').first()).toBeVisible({ timeout: 10000 });
+        at /home/user/Dola/chats/38418529935223057/entrega-final/qa-suite/e2e/catalogo.spec.js:18:46
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/catalogo-Plaza-Vea-Online--90bba-F-02-medición-de-respuesta--chromium-mobile-retry1/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/catalogo-Plaza-Vea-Online--90bba-F-02-medición-de-respuesta--chromium-mobile-retry1/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/catalogo-Plaza-Vea-Online--90bba-F-02-medición-de-respuesta--chromium-mobile-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K[8/8] [chromium-mobile] › catalogo.spec.js:26:3 › Plaza Vea Online - flujos críticos (solo lectura) › CP-F-02 buscar un producto inexistente
+[1A[2K[9/8] (retries) [chromium-mobile] › catalogo.spec.js:26:3 › Plaza Vea Online - flujos críticos (solo lectura) › CP-F-02 buscar un producto inexistente (retry #1)
+[1A[2K  3) [chromium-mobile] › catalogo.spec.js:26:3 › Plaza Vea Online - flujos críticos (solo lectura) › CP-F-02 buscar un producto inexistente 
+
+    [31mTest timeout of 45000ms exceeded.[39m
+
+    Error: locator.fill: Test timeout of 45000ms exceeded.
+    Call log:
+    [2m  - waiting for getByPlaceholder(/buscando/i)[22m
+
+
+      27 |     await page.goto('/', { waitUntil: 'domcontentloaded' });
+      28 |     await aceptarCookies(page);
+    > 29 |     await page.getByPlaceholder(/buscando/i).fill('xqzwvk98765');
+         |                                              ^
+      30 |     await page.keyboard.press('Enter');
+      31 |     await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
+      32 |     // El sitio muestra sugerencias o una cuadrícula sin coincidencias para el término irregular.
+        at /home/user/Dola/chats/38418529935223057/entrega-final/qa-suite/e2e/catalogo.spec.js:29:46
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/catalogo-Plaza-Vea-Online--c069b-car-un-producto-inexistente-chromium-mobile/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    [31mTest timeout of 45000ms exceeded.[39m
+
+    Error: locator.fill: Test timeout of 45000ms exceeded.
+    Call log:
+    [2m  - waiting for getByPlaceholder(/buscando/i)[22m
+
+
+      27 |     await page.goto('/', { waitUntil: 'domcontentloaded' });
+      28 |     await aceptarCookies(page);
+    > 29 |     await page.getByPlaceholder(/buscando/i).fill('xqzwvk98765');
+         |                                              ^
+      30 |     await page.keyboard.press('Enter');
+      31 |     await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
+      32 |     // El sitio muestra sugerencias o una cuadrícula sin coincidencias para el término irregular.
+        at /home/user/Dola/chats/38418529935223057/entrega-final/qa-suite/e2e/catalogo.spec.js:29:46
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/catalogo-Plaza-Vea-Online--c069b-car-un-producto-inexistente-chromium-mobile-retry1/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/catalogo-Plaza-Vea-Online--c069b-car-un-producto-inexistente-chromium-mobile-retry1/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/catalogo-Plaza-Vea-Online--c069b-car-un-producto-inexistente-chromium-mobile-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K[10/8] (retries) [chromium-mobile] › catalogo.spec.js:37:3 › Plaza Vea Online - flujos críticos (solo lectura) › CP-F-06 abrir detalle de producto (CP-NF-03 medición de apertura)
+[1A[2K[11/8] (retries) [chromium-mobile] › catalogo.spec.js:37:3 › Plaza Vea Online - flujos críticos (solo lectura) › CP-F-06 abrir detalle de producto (CP-NF-03 medición de apertura) (retry #1)
+[1A[2K  4) [chromium-mobile] › catalogo.spec.js:37:3 › Plaza Vea Online - flujos críticos (solo lectura) › CP-F-06 abrir detalle de producto (CP-NF-03 medición de apertura) 
+
+    [31mTest timeout of 45000ms exceeded.[39m
+
+    Error: locator.click: Test timeout of 45000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('a[href$="/p"]').first()[22m
+    [2m    - locator resolved to <a class="Showcase__link" href="https://www.plazavea.com.pe/chocolate-con-leche-marana-cusco-tableta-70g/p">…</a>[22m
+    [2m  - attempting click action[22m
+    [2m    2 × waiting for element to be visible, enabled and stable[22m
+    [2m      - element is visible, enabled and stable[22m
+    [2m      - scrolling into view if needed[22m
+    [2m      - done scrolling[22m
+    [2m      - <div class="Showcase__octogono caso-2">…</div> intercepts pointer events[22m
+    [2m    - retrying click action[22m
+    [2m    - waiting 20ms[22m
+    [2m    - waiting for element to be visible, enabled and stable[22m
+    [2m    - element is visible, enabled and stable[22m
+    [2m    - scrolling into view if needed[22m
+    [2m    - done scrolling[22m
+    [2m    - <div class="Showcase__octogono caso-2">…</div> intercepts pointer events[22m
+    [2m  2 × retrying click action[22m
+    [2m      - waiting 100ms[22m
+    [2m      - waiting for element to be visible, enabled and stable[22m
+    [2m      - element is visible, enabled and stable[22m
+    [2m      - scrolling into view if needed[22m
+    [2m      - done scrolling[22m
+    [2m      - <div class="agora-banner agora-banner--sticky">…</div> from <header id="header" xmlns="http://www.w3.org/1999/xhtml" class="header header--food header--loaded header--sticky">…</header> subtree intercepts pointer events[22m
+    [2m  18 × retrying click action[22m
+    [2m       - waiting 500ms[22m
+    [2m       - waiting for element to be visible, enabled and stable[22m
+    [2m       - element is visible, enabled and stable[22m
+    [2m       - scrolling into view if needed[22m
+    [2m       - done scrolling[22m
+    [2m       - <div class="Showcase__octogono caso-2">…</div> intercepts pointer events[22m
+    [2m     - retrying click action[22m
+    [2m       - waiting 500ms[22m
+    [2m       - waiting for element to be visible, enabled and stable[22m
+    [2m       - element is visible, enabled and stable[22m
+    [2m       - scrolling into view if needed[22m
+    [2m       - done scrolling[22m
+    [2m       - <div class="Showcase__octogono caso-2">…</div> intercepts pointer events[22m
+    [2m     - retrying click action[22m
+    [2m       - waiting 500ms[22m
+    [2m       - waiting for element to be visible, enabled and stable[22m
+    [2m       - element is visible, enabled and stable[22m
+    [2m       - scrolling into view if needed[22m
+    [2m       - done scrolling[22m
+    [2m       - <div class="agora-banner agora-banner--sticky">…</div> from <header id="header" xmlns="http://www.w3.org/1999/xhtml" class="header header--food header--loaded header--sticky">…</header> subtree intercepts pointer events[22m
+    [2m     - retrying click action[22m
+    [2m       - waiting 500ms[22m
+    [2m       - waiting for element to be visible, enabled and stable[22m
+    [2m       - element is visible, enabled and stable[22m
+    [2m       - scrolling into view if needed[22m
+    [2m       - done scrolling[22m
+    [2m       - <div class="agora-banner agora-banner--sticky">…</div> from <header id="header" xmlns="http://www.w3.org/1999/xhtml" class="header header--food header--loaded header--sticky">…</header> subtree intercepts pointer events[22m
+    [2m  - retrying click action[22m
+    [2m    - waiting 500ms[22m
+    [2m    - waiting for element to be visible, enabled and stable[22m
+    [2m    - element is visible, enabled and stable[22m
+    [2m    - scrolling into view if needed[22m
+    [2m    - done scrolling[22m
+    [2m    - <div class="Showcase__octogono caso-2">…</div> intercepts pointer events[22m
+    [2m  - retrying click action[22m
+    [2m    - waiting 500ms[22m
+
+
+      41 |     const card = page.locator('a[href$="/p"]').first();
+      42 |     await card.waitFor({ state: 'visible', timeout: 10000 });
+    > 43 |     await card.click();
+         |                ^
+      44 |     await expect(page.locator('h1')).toBeVisible({ timeout: 10000 });
+      45 |     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight * 0.6));
+      46 |     const precio = page.getByText(/S\.\?\s?\d|S\/\s?\d/i).first();
+        at /home/user/Dola/chats/38418529935223057/entrega-final/qa-suite/e2e/catalogo.spec.js:43:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/catalogo-Plaza-Vea-Online--81e05-NF-03-medición-de-apertura--chromium-mobile/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    [31mTest timeout of 45000ms exceeded.[39m
+
+    Error: locator.click: Test timeout of 45000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('a[href$="/p"]').first()[22m
+    [2m    - locator resolved to <a class="Showcase__link" href="https://www.plazavea.com.pe/chocolate-con-leche-marana-cusco-tableta-70g/p">…</a>[22m
+    [2m  - attempting click action[22m
+    [2m    2 × waiting for element to be visible, enabled and stable[22m
+    [2m      - element is visible, enabled and stable[22m
+    [2m      - scrolling into view if needed[22m
+    [2m      - done scrolling[22m
+    [2m      - <div class="Showcase__octogono caso-2">…</div> intercepts pointer events[22m
+    [2m    - retrying click action[22m
+    [2m    - waiting 20ms[22m
+    [2m    - waiting for element to be visible, enabled and stable[22m
+    [2m    - element is visible, enabled and stable[22m
+    [2m    - scrolling into view if needed[22m
+    [2m    - done scrolling[22m
+    [2m    - <div class="Showcase__octogono caso-2">…</div> intercepts pointer events[22m
+    [2m  2 × retrying click action[22m
+    [2m      - waiting 100ms[22m
+    [2m      - waiting for element to be visible, enabled and stable[22m
+    [2m      - element is visible, enabled and stable[22m
+    [2m      - scrolling into view if needed[22m
+    [2m      - done scrolling[22m
+    [2m      - <div class="agora-banner agora-banner--sticky">…</div> from <header id="header" xmlns="http://www.w3.org/1999/xhtml" class="header header--food header--loaded header--sticky">…</header> subtree intercepts pointer events[22m
+    [2m  15 × retrying click action[22m
+    [2m       - waiting 500ms[22m
+    [2m       - waiting for element to be visible, enabled and stable[22m
+    [2m       - element is visible, enabled and stable[22m
+    [2m       - scrolling into view if needed[22m
+    [2m       - done scrolling[22m
+    [2m       - <div class="Showcase__octogono caso-2">…</div> intercepts pointer events[22m
+    [2m     - retrying click action[22m
+    [2m       - waiting 500ms[22m
+    [2m       - waiting for element to be visible, enabled and stable[22m
+    [2m       - element is visible, enabled and stable[22m
+    [2m       - scrolling into view if needed[22m
+    [2m       - done scrolling[22m
+    [2m       - <div class="Showcase__octogono caso-2">…</div> intercepts pointer events[22m
+    [2m     - retrying click action[22m
+    [2m       - waiting 500ms[22m
+    [2m       - waiting for element to be visible, enabled and stable[22m
+    [2m       - element is visible, enabled and stable[22m
+    [2m       - scrolling into view if needed[22m
+    [2m       - done scrolling[22m
+    [2m       - <div class="agora-banner agora-banner--sticky">…</div> from <header id="header" xmlns="http://www.w3.org/1999/xhtml" class="header header--food header--loaded header--sticky">…</header> subtree intercepts pointer events[22m
+    [2m     - retrying click action[22m
+    [2m       - waiting 500ms[22m
+    [2m       - waiting for element to be visible, enabled and stable[22m
+    [2m       - element is visible, enabled and stable[22m
+    [2m       - scrolling into view if needed[22m
+    [2m       - done scrolling[22m
+    [2m       - <div class="agora-banner agora-banner--sticky">…</div> from <header id="header" xmlns="http://www.w3.org/1999/xhtml" class="header header--food header--loaded header--sticky">…</header> subtree intercepts pointer events[22m
+    [2m  2 × retrying click action[22m
+    [2m      - waiting 500ms[22m
+    [2m      - waiting for element to be visible, enabled and stable[22m
+    [2m      - element is visible, enabled and stable[22m
+    [2m      - scrolling into view if needed[22m
+    [2m      - done scrolling[22m
+    [2m      - <div class="Showcase__octogono caso-2">…</div> intercepts pointer events[22m
+    [2m  - retrying click action[22m
+    [2m    - waiting 500ms[22m
+    [2m    - waiting for element to be visible, enabled and stable[22m
+    [2m    - element is visible, enabled and stable[22m
+    [2m    - scrolling into view if needed[22m
+    [2m    - done scrolling[22m
+    [2m    - <div class="agora-banner agora-banner--sticky">…</div> from <header id="header" xmlns="http://www.w3.org/1999/xhtml" class="header header--food header--loaded header--sticky">…</header> subtree intercepts pointer events[22m
+    [2m  - retrying click action[22m
+    [2m    - waiting 500ms[22m
+
+
+      41 |     const card = page.locator('a[href$="/p"]').first();
+      42 |     await card.waitFor({ state: 'visible', timeout: 10000 });
+    > 43 |     await card.click();
+         |                ^
+      44 |     await expect(page.locator('h1')).toBeVisible({ timeout: 10000 });
+      45 |     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight * 0.6));
+      46 |     const precio = page.getByText(/S\.\?\s?\d|S\/\s?\d/i).first();
+        at /home/user/Dola/chats/38418529935223057/entrega-final/qa-suite/e2e/catalogo.spec.js:43:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/catalogo-Plaza-Vea-Online--81e05-NF-03-medición-de-apertura--chromium-mobile-retry1/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/catalogo-Plaza-Vea-Online--81e05-NF-03-medición-de-apertura--chromium-mobile-retry1/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/catalogo-Plaza-Vea-Online--81e05-NF-03-medición-de-apertura--chromium-mobile-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K[12/8] (retries) [chromium-mobile] › catalogo.spec.js:52:3 › Plaza Vea Online - flujos críticos (solo lectura) › CP-NF-08 interfaz adaptable sin desbordamiento horizontal
+[1A[2K[chromium-mobile] › catalogo.spec.js:52:3 › Plaza Vea Online - flujos críticos (solo lectura) › CP-NF-08 interfaz adaptable sin desbordamiento horizontal
+CP-NF-08 desbordamiento horizontal medido: 0 px
+
+[1A[2K  3 failed
+    [chromium-mobile] › catalogo.spec.js:14:3 › Plaza Vea Online - flujos críticos (solo lectura) › CP-F-01 buscar un producto existente (CP-NF-02 medición de respuesta) 
+    [chromium-mobile] › catalogo.spec.js:26:3 › Plaza Vea Online - flujos críticos (solo lectura) › CP-F-02 buscar un producto inexistente 
+    [chromium-mobile] › catalogo.spec.js:37:3 › Plaza Vea Online - flujos críticos (solo lectura) › CP-F-06 abrir detalle de producto (CP-NF-03 medición de apertura) 
+  1 flaky
+    [chromium-desktop] › catalogo.spec.js:37:3 › Plaza Vea Online - flujos críticos (solo lectura) › CP-F-06 abrir detalle de producto (CP-NF-03 medición de apertura) 
+  4 passed (7.0m)

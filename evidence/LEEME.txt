@@ -1,0 +1,22 @@
+EVIDENCIAS DE LAS OBSERVACIONES DE AUTOMATIZACIÓN (MODO SOLO LECTURA)
+
+Estas capturas corresponden a la ejecución del prototipo E2E sobre el sitio público
+de Plaza Vea Online en vista móvil (Chromium, viewport tipo Pixel 7). No se realizaron
+compras ni se capturaron datos personales. Las observaciones OBS-01 a OBS-03 son
+limitaciones del entorno o del script de automatización, no fallos demostrados de la
+plataforma; se reportan en el informe como hallazgos menores.
+
+OBS-01_pagina-inicio-movil.png
+  Página de inicio en móvil. El banner promocional superior y el menú tipo hamburguesa
+  cambian la posición del campo de búsqueda; el script automatizado debe esperar el
+  estado de la página antes de escribir en el buscador.
+
+OBS-02_resultados-busqueda-movil.png
+  Resultados de la búsqueda "Leche" (1624 productos) con los controles de Filtrar y
+  Ordenar visibles. La navegación del catálogo responde correctamente; la espera del
+  encabezado del detalle, en cambio, depende del tiempo de carga del producto.
+
+OBS-03_cuadricula-productos-movil.png
+  Cuadrícula de productos con los botones AGREGAR y la disponibilidad de entrega
+  ("Llega en 60min", "Retira hoy"). Se observa que los botones usan el texto AGREGAR,
+  que es la base para la autocorrección heurística de localizadores del script.

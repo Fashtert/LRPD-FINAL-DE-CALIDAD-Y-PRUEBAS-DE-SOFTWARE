@@ -1,0 +1,87 @@
+▶ Integración búsqueda → filtro → carrito
+  ✔ IT-01 flujo completo: busca, filtra, agrega y calcula total (CP-F-01, 04, 07, 14) (4.875175ms)
+  ✔ IT-02 búsqueda sin resultados devuelve lista vacía controlada (CP-F-02) (1.059541ms)
+  ✔ IT-03 término vacío no invoca al servicio (CP-F-03) (0.2412ms)
+  ✔ IT-04 reintenta ante HTTP 500 y se recupera (fiabilidad) (0.244155ms)
+  ✔ IT-05 agota reintentos y reporta servicio no disponible (0.229532ms)
+  ✔ IT-06 maneja excepciones de red (MOCK que lanza error) (0.323143ms)
+  ✔ IT-07 errores 4xx no se reintentan (0.196754ms)
+  ✔ IT-08 respuesta 200 sin lista de items se trata como vacía (0.184556ms)
+✔ Integración búsqueda → filtro → carrito (8.707724ms)
+✔ IT-09 puerta de calidad integra métricas y regresiones (1.827878ms)
+▶ Cart
+  ✔ UT-06 agrega un producto disponible (CP-F-07) (2.98864ms)
+  ✔ UT-07 acumula cantidades del mismo producto (0.225516ms)
+  ✔ UT-08 limita la cantidad al stock disponible (CP-F-11) (0.263573ms)
+  ✔ UT-09 limita la cantidad al máximo por producto (0.218877ms)
+  ✔ UT-10 rechaza producto sin stock (0.585054ms)
+  ✔ UT-11 rechaza cantidad cero, negativa o decimal (0.305786ms)
+  ✔ UT-12 rechaza producto inválido (0.309992ms)
+  ✔ UT-13 modifica cantidad y subtotal (CP-F-08, CP-F-14) (0.26798ms)
+  ✔ UT-14 update con cantidad 0 elimina el producto (0.397964ms)
+  ✔ UT-15 update valida cantidad y existencia (0.266207ms)
+  ✔ UT-16 update respeta el límite de stock (0.170124ms)
+  ✔ UT-17 elimina producto y recalcula total (CP-F-09) (1.55499ms)
+  ✔ UT-18 carrito vacío tiene total 0 (CP-F-15) (0.137976ms)
+✔ Cart (9.331846ms)
+✔ UT-26 successRate 45/50 = 90 % (1.498466ms)
+✔ UT-27 successRate con 0 ejecutadas = 0 (0.149633ms)
+✔ UT-28 defectRate 3/25 = 0.12 (0.146248ms)
+✔ UT-29 average de tres mediciones (0.162913ms)
+✔ UT-30 classifyQuality respeta la escala del capítulo III (0.245887ms)
+✔ UT-31 classifyResponse respeta los intervalos de tiempo (0.159188ms)
+✔ UT-01 parsePrice convierte "S/ 12.90" a 12.9 (1.735119ms)
+✔ UT-02 parsePrice admite separador de miles (0.215662ms)
+✔ UT-03 parsePrice rechaza formato inválido (0.472165ms)
+✔ UT-04 parsePrice rechaza tipos no textuales (0.179838ms)
+✔ UT-05 redondear evita errores de coma flotante (2.013464ms)
+✔ UT-32 detecta regresiones, mejoras y casos nuevos (2.228825ms)
+✔ UT-33 qualityGate aprueba con éxito >= umbral y sin regresiones (0.587908ms)
+✔ UT-34 qualityGate bloquea por umbral o regresiones (0.233218ms)
+✔ UT-19 normalizeTerm quita tildes, mayúsculas y espacios (1.718124ms)
+✔ UT-20 normalizeTerm devuelve vacío si no es texto (0.170925ms)
+✔ UT-21 isValidTerm rechaza vacío y 1 carácter (CP-F-03) (0.202973ms)
+✔ UT-22 isValidTerm acepta 2 a 80 caracteres (valores límite) (2.143699ms)
+✔ UT-23 filterProducts por categoría (CP-F-04) (1.009747ms)
+✔ UT-24 filterProducts por precio y disponibilidad (0.166238ms)
+✔ UT-25 sin filtros devuelve todo (CP-F-05) (0.286287ms)
+✔ UT-38 filterProducts incluye el precio igual al máximo (valor límite) (0.182373ms)
+✔ UT-35 jaccard mide similitud y maneja vacíos (1.625195ms)
+✔ UT-36 healSelector repara el localizador cambiado (0.323553ms)
+✔ UT-37 healSelector no propone si la confianza es baja (0.172948ms)
+✔ UT-39 el rol aporta peso y el umbral es inclusivo (2.019133ms)
+ℹ tests 48
+ℹ suites 2
+ℹ pass 48
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 865.586691
+ℹ start of coverage report
+ℹ -------------------------------------------------------------------------------
+ℹ file                           | line % | branch % | funcs % | uncovered lines
+ℹ -------------------------------------------------------------------------------
+ℹ src                            |        |          |         | 
+ℹ  cart.js                       | 100.00 |   100.00 |  100.00 | 
+ℹ  catalogClient.js              | 100.00 |   100.00 |  100.00 | 
+ℹ  metrics.js                    | 100.00 |   100.00 |  100.00 | 
+ℹ  pricing.js                    | 100.00 |   100.00 |  100.00 | 
+ℹ  regression.js                 | 100.00 |   100.00 |  100.00 | 
+ℹ  search.js                     | 100.00 |   100.00 |  100.00 | 
+ℹ  selfHealing.js                | 100.00 |   100.00 |  100.00 | 
+ℹ test                           |        |          |         | 
+ℹ  integration                   |        |          |         | 
+ℹ   catalog.integration.test.js  | 100.00 |   100.00 |  100.00 | 
+ℹ   pipeline.integration.test.js | 100.00 |   100.00 |  100.00 | 
+ℹ  unit                          |        |          |         | 
+ℹ   cart.test.js                 | 100.00 |   100.00 |  100.00 | 
+ℹ   metrics.test.js              | 100.00 |   100.00 |  100.00 | 
+ℹ   pricing.test.js              | 100.00 |   100.00 |  100.00 | 
+ℹ   regression.test.js           | 100.00 |   100.00 |  100.00 | 
+ℹ   search.test.js               | 100.00 |   100.00 |  100.00 | 
+ℹ   selfHealing.test.js          | 100.00 |   100.00 |  100.00 | 
+ℹ -------------------------------------------------------------------------------
+ℹ all files                      | 100.00 |   100.00 |  100.00 | 
+ℹ -------------------------------------------------------------------------------
+ℹ end of coverage report

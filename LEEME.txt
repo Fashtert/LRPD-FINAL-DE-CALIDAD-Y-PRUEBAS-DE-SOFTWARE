@@ -1,0 +1,45 @@
+SUITE DE PRUEBAS - ANALISIS DE CALIDAD DE PLAZA VEA ONLINE
+Modelo ISO/IEC 25010 - Curso: Calidad y Pruebas de Software (Ciclo IX, 2026)
+Integrantes:
+  Carbajal Quispe Lyan Steven
+  Limaylla Flores Jhostyn Alfredo
+  Arias Suarez Johan Luis
+
+1. REQUISITOS
+   - Node.js 22 o superior.
+   - Para la regresion E2E: instalar el navegador con: npx playwright install chromium
+   - Red con acceso al sitio publico https://www.plazavea.com.pe (solo lectura).
+
+2. COMO EJECUTAR
+   1) npm ci               instala las dependencias declaradas.
+   2) npm test             ejecuta las pruebas unitarias y de integracion (48 pruebas).
+   3) npm run test:cov      ejecuta la misma suite con reporte de cobertura en consola.
+   4) npm run quality-gate  evalua la puerta de calidad contra la linea base (baseline.json).
+   5) npm run test:e2e      prototipo de regresion de extremo a extremo en modo solo lectura.
+
+3. RESULTADOS DE LA ULTIMA EJECUCION LOCAL
+   - Pruebas: 48 aprobadas, 0 fallidas (39 unitarias + 9 de integracion).
+   - Cobertura: 100% de lineas, ramas y funciones en los modulos de la suite.
+   - Prueba de mutacion manual: 22 de 22 mutantes eliminados (100%).
+   - Duracion de la suite: aproximadamente 0.86 s en el entorno de validacion.
+
+4. ESTRUCTURA
+   src/               modulos de la suite (carrito, metricas, precios, busqueda,
+                      regresion, cliente de catalogo y autocorreccion heuristica).
+   test/unit/         pruebas unitarias (6 archivos).
+   test/integration/  pruebas de integracion (2 archivos, IT-01 a IT-09).
+   e2e/               prototipos E2E de solo lectura sobre el sitio publico.
+   scripts/           puerta de calidad (quality-gate.js).
+   reports/           reportes de consola, JUnit y registro E2E de la ejecucion.
+   evidence/          capturas de las observaciones de automatizacion (OBS-01 a OBS-03).
+   baseline.json      linea base con la cantidad esperada de pruebas aprobadas.
+   .github/workflows/ flujo de CI/CD que ejecuta la suite y aplica la puerta de calidad.
+
+5. NOTAS
+   - Los casos E2E solo navegan y observan la pagina publica; no se realizan compras,
+     pagos ni captura de datos personales.
+   - El codigo de la plataforma no es accesible: la cobertura y la mutacion se aplican
+     sobre los modulos de la suite propia, no sobre el codigo de Plaza Vea.
+   - Cambios en el diseno del sitio pueden obligar a ajustar los selectores del E2E;
+     la autocorreccion heuristica sugiere un localizador, pero debe revisarse antes de
+     adoptarse.
